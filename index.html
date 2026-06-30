@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veloraa - ISO/IEC 42001 Implementer Console</title>
+<style>
+:root{--deep:#4C1D95;--purple:#6D28D9;--vlight:#EDE9FE;--vlight2:#F5F2FE;--green:#1E6B3A;--lgreen:#E2EFDA;
+--amber:#C8791C;--lamber:#FCE9D6;--red:#C0392B;--lred:#F6E0DD;--grey:#6B6480;--line:#E7E1F5;--bg:#FFFFFF;--card:#fff;--ink:#1d1730;}
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--deep);color:#fff;padding:16px 26px 0}
+.htop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-family:Cambria,Georgia,serif;font-weight:bold;font-size:25px}.brand span{color:#C4B5FD}
+.brand small{display:block;font-family:Calibri,Arial;font-size:10.5px;font-weight:normal;color:#C4B5FD;letter-spacing:1px;margin-top:2px}
+.hright{display:flex;align-items:center;gap:14px;font-size:13px;color:#DDD6FE}
+.hback{cursor:pointer;background:rgba(255,255,255,.12);border:0;color:#fff;padding:7px 13px;border-radius:8px;font-size:13px}
+.hback:hover{background:rgba(255,255,255,.2)}
+.hco{font-weight:bold;color:#fff;font-size:15px}
+.tabs{display:flex;gap:4px;margin-top:14px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:#DDD6FE;padding:11px 18px;font-size:14px;cursor:pointer;border-radius:9px 9px 0 0;font-weight:600}
+.tabs button.on{background:var(--bg);color:var(--deep);font-weight:bold}
+.wrap{max-width:1140px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+h2.pt{font-family:Cambria,serif;color:var(--deep);margin:0 0 4px;font-size:22px}
+.sub{color:var(--grey);font-size:13.5px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 6px 20px rgba(76,29,149,.06);margin-bottom:16px}
+.dash{display:grid;grid-template-columns:190px 1fr;gap:18px}
+.ring{display:flex;flex-direction:column;align-items:center;justify-content:center}.ring svg{transform:rotate(-90deg)}
+.ringlbl{font-size:12.5px;color:var(--grey);margin-top:6px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;background:var(--vlight2)}
+.kpi b{display:block;font-size:23px;color:var(--deep);font-family:Cambria,serif}.kpi span{font-size:10.5px;color:var(--grey);text-transform:uppercase;letter-spacing:.4px}
+.kpi.g b{color:var(--green)}.kpi.a b{color:var(--amber)}.kpi.r b{color:var(--red)}.kpi.x b{color:var(--grey)}
+.groupbars{margin-top:14px;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.gbar{display:flex;align-items:center;gap:10px;font-size:12px}.gbar .gn{flex:0 0 164px;color:#4A3F66;font-weight:600}
+.gbar .track{flex:1;height:9px;background:var(--vlight);border-radius:6px;overflow:hidden}.gbar .fill{height:100%;background:var(--purple);border-radius:6px;width:0}
+.gbar .gp{flex:0 0 36px;text-align:right;color:var(--grey)}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0 10px}
+.toolbar input[type=search]{flex:1;min-width:170px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 12px;font-size:12.5px;cursor:pointer;color:#4A3F66}.seg button.on{background:var(--deep);color:#fff;font-weight:bold}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;font-size:13px;cursor:pointer;color:#4A3F66}.btn:hover{background:var(--vlight2)}
+.btn.primary{background:var(--purple);color:#fff;border-color:var(--purple)}.btn.primary:hover{background:var(--deep)}
+.grp{margin-top:16px}.grp h3{font-family:Cambria,serif;color:var(--deep);font-size:15.5px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--vlight)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:8px;display:grid;grid-template-columns:74px 1fr 180px;gap:12px;align-items:start}
+.item .ref{font-weight:bold;color:var(--purple);font-size:13px}
+.item .tag{display:inline-block;font-size:10px;border-radius:5px;padding:1px 6px;margin-top:5px}.tag.cl{background:var(--vlight);color:var(--deep)}.tag.an{background:#eef7ef;color:var(--green)}
+.item .name{font-weight:bold;font-size:14px}.item .asks{font-size:12.5px;color:var(--grey);margin-top:3px;line-height:1.4}
+.item .todo{font-size:12px;color:#8a3b14;margin-top:6px;display:none;background:#fff7ef;border-left:3px solid var(--amber);padding:6px 9px;border-radius:0 6px 6px 0}
+.item.show-todo .todo{display:block}
+.ctrls{display:flex;flex-direction:column;gap:6px}.ctrls select,.ctrls input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;width:100%}
+.st-Implemented,.cf-Conformant{border-color:var(--green)!important;background:var(--lgreen)}
+.st-Inprogress,.cf-Partial{border-color:var(--amber)!important;background:var(--lamber)}
+.st-Notstarted,.cf-Gap{border-color:var(--red)!important;background:var(--lred)}
+.st-Excluded,.st-NA{border-color:#c7ced9!important;background:#eef1f5;color:#5b6472}
+.cft{font-size:11px;font-weight:bold;text-align:center;padding:3px;border-radius:6px}
+.cf-Conformant{color:var(--green)}.cf-Partial{color:#9c5700}.cf-Gap{color:var(--red)}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld label{display:block;font-size:12.5px;font-weight:600;color:#4A3F66;margin-bottom:4px}
+.fld input,.fld select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+.reco{background:var(--vlight);border:1px solid #D6CDF2;border-radius:11px;padding:16px;margin-top:6px}
+.reco h4{margin:0 0 10px;color:var(--deep);font-family:Cambria,serif}
+.recogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.recogrid div b{display:block;font-size:21px;color:var(--purple);font-family:Cambria,serif}.recogrid div span{font-size:11px;color:var(--grey);text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--deep);color:#fff;font-size:11px;text-align:left;padding:8px;position:sticky;top:0}
+td{border-bottom:1px solid var(--line);padding:5px 7px;vertical-align:top}
+td input,td select{width:100%;border:1px solid var(--line);border-radius:7px;padding:6px;font-size:12.5px}
+.pri{font-weight:bold;text-align:center;border-radius:6px;padding:3px 6px}
+.pri-Critical{background:var(--lred);color:var(--red)}.pri-High{background:var(--lamber);color:#9c5700}
+.pri-Medium{background:#fff6da;color:#9c5700}.pri-Low{background:var(--lgreen);color:var(--green)}
+.delx{cursor:pointer;color:var(--red);font-weight:bold;border:0;background:none;font-size:16px}
+.foot{color:var(--grey);font-size:11.5px;text-align:center;margin:24px 0 12px}
+.savedot{font-size:11.5px;color:var(--green)}.hide{display:none!important}
+/* portfolio */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(76,29,149,.06);cursor:pointer;transition:.12s}
+.ccard:hover{box-shadow:0 10px 26px rgba(76,29,149,.14);transform:translateY(-2px)}
+.ccard h4{margin:0;color:var(--deep);font-family:Cambria,serif;font-size:18px}
+.ccard .sec{color:var(--grey);font-size:12px;margin:2px 0 12px}
+.crow{display:flex;justify-content:space-between;align-items:center;margin:7px 0;font-size:12.5px;color:#4A3F66}
+.crow b{font-family:Cambria,serif;font-size:16px;color:var(--deep)}
+.cbar{height:8px;background:var(--vlight);border-radius:5px;overflow:hidden;margin-top:3px}.cbar i{display:block;height:100%;background:var(--purple)}
+.cact{display:flex;gap:8px;margin-top:13px}
+.cact .btn{flex:1;text-align:center;padding:7px}
+.addbox{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.bigk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.bigk .b{background:var(--deep);color:#fff;border-radius:13px;padding:16px}
+.bigk .b b{display:block;font-size:30px;font-family:Cambria,serif}.bigk .b span{font-size:12px;color:#DDD6FE;text-transform:uppercase;letter-spacing:.5px}
+@media(max-width:780px){.dash,.frm,.recogrid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.groupbars{grid-template-columns:1fr}.item{grid-template-columns:1fr}.bigk{grid-template-columns:repeat(2,1fr)}}
+@media print{.tabs,.toolbar,.btn,.seg,.hback{display:none}section{display:block!important}body{background:#fff}}
+</style></head>
+<body>
+<header>
+ <div class="htop">
+   <div class="brand">VELOR<span>AA</span><small>ISO/IEC 42001 IMPLEMENTER CONSOLE</small></div>
+   <div class="hright">
+     <span class="hco" id="hco"></span>
+     <button class="hback hide" id="hback">&larr; All clients</button>
+   </div>
+ </div>
+ <div class="tabs hide" id="tabs">
+   <button data-t="disc" class="on">1 &middot; Discovery</button>
+   <button data-t="gap">2 &middot; Gap Analysis</button>
+   <button data-t="risk">3 &middot; Risk Register</button>
+   <button data-t="impl">4 &middot; Implementation</button>
+ </div>
+</header>
+<div class="wrap">
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="on">
+ <h2 class="pt">Client portfolio</h2>
+ <div class="sub">Add each organization you are implementing for. Click a card to open its 42001 workspace. Everything is saved in this browser only.</div>
+ <div class="bigk">
+   <div class="b"><b id="p-cos">0</b><span>Clients</span></div>
+   <div class="b"><b id="p-ready">0%</b><span>Avg readiness</span></div>
+   <div class="b"><b id="p-mat">0%</b><span>Avg gap maturity</span></div>
+   <div class="b"><b id="p-crit">0</b><span>Open critical risks</span></div>
+ </div>
+ <div class="card">
+   <div class="addbox">
+     <div class="fld" style="flex:2;min-width:200px"><label>New client / organization</label><input id="newco" placeholder="e.g., Acme AI Ltd"></div>
+     <div class="fld" style="flex:1;min-width:150px"><label>Sector (optional)</label><input id="newsec" placeholder="e.g., HR-tech"></div>
+     <button class="btn primary" id="addco" style="height:40px">+ Add client</button>
+   </div>
+ </div>
+ <div class="pgrid" id="pgrid"></div>
+ <div id="pempty" class="sub" style="text-align:center;margin-top:30px;display:none">No clients yet - add your first one above.</div>
+</section>
+
+<!-- DISCOVERY -->
+<section id="disc">
+ <h2 class="pt">Discovery</h2>
+ <div class="sub">Capture the basics. The tool recommends an engagement size from the answers.</div>
+ <div class="card"><div class="frm" id="discFrm"></div></div>
+ <div class="reco"><h4>Recommended engagement</h4>
+  <div class="recogrid">
+   <div><b id="r-tier">-</b><span>Tier</span></div><div><b id="r-cons">-</b><span>Consultants</span></div>
+   <div><b id="r-dur">-</b><span>Duration</span></div><div><b id="r-eff">-</b><span>Effort (days)</span></div>
+  </div><div id="r-note" style="margin-top:10px;font-size:12.5px;color:#4A3F66"></div>
+ </div>
+</section>
+
+<!-- GAP -->
+<section id="gap">
+ <h2 class="pt">Gap Analysis</h2>
+ <div class="sub">Rate each item 0-3 (0 None &middot; 1 Initial &middot; 2 Partial &middot; 3 Implemented &amp; evidenced).</div>
+ <div class="card dash">
+   <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#ECE7FA" stroke-width="16"></circle>
+     <circle id="g-ring" cx="75" cy="75" r="62" fill="none" stroke="#1E6B3A" stroke-width="16" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+     <text id="g-pct" x="75" y="80" text-anchor="middle" transform="rotate(90 75 75)" font-size="32" font-family="Cambria,serif" font-weight="bold" fill="#4C1D95">0%</text></svg>
+     <div class="ringlbl">Overall maturity</div></div>
+   <div><div class="kpis">
+     <div class="kpi"><b id="g-tot">67</b><span>Items</span></div><div class="kpi g"><b id="g-conf">0</b><span>Conformant</span></div>
+     <div class="kpi a"><b id="g-part">0</b><span>Partial</span></div><div class="kpi r"><b id="g-gap">0</b><span>Gap</span></div>
+     <div class="kpi x"><b id="g-na">0</b><span>Not rated</span></div>
+   </div><div class="groupbars" id="g-bars"></div></div>
+ </div>
+ <div class="toolbar"><input type="search" id="g-q" placeholder="Search...">
+   <div class="seg" id="g-filter"><button data-f="all" class="on">All</button><button data-f="clause">Clauses</button><button data-f="annex">Annex A</button><button data-f="gaponly">Gaps only</button></div>
+   <button class="btn" id="g-csv">Export CSV</button><button class="btn" id="print2">Print / PDF</button></div>
+ <div id="g-list"></div>
+</section>
+
+<!-- RISK -->
+<section id="risk">
+ <h2 class="pt">Risk Register</h2>
+ <div class="sub">Score Likelihood &times; Impact (1-5). Score and priority calculate automatically.</div>
+ <div class="card dash">
+   <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#ECE7FA" stroke-width="16"></circle>
+     <circle id="rk-ring" cx="75" cy="75" r="62" fill="none" stroke="#C0392B" stroke-width="16" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="0"></circle>
+     <text id="rk-max" x="75" y="80" text-anchor="middle" transform="rotate(90 75 75)" font-size="30" font-family="Cambria,serif" font-weight="bold" fill="#4C1D95">0</text></svg>
+     <div class="ringlbl">Highest risk score</div></div>
+   <div><div class="kpis">
+     <div class="kpi"><b id="rk-tot">0</b><span>Risks</span></div><div class="kpi r"><b id="rk-crit">0</b><span>Critical</span></div>
+     <div class="kpi a"><b id="rk-high">0</b><span>High</span></div><div class="kpi"><b id="rk-open">0</b><span>Open</span></div>
+     <div class="kpi g"><b id="rk-treat">0</b><span>Treated</span></div>
+   </div><div style="margin-top:14px;font-size:12px;color:var(--grey)">Score = Likelihood &times; Impact &middot; 16-25 Critical &middot; 10-15 High &middot; 5-9 Medium &middot; 1-4 Low</div></div>
+ </div>
+ <div class="toolbar"><button class="btn primary" id="rk-add">+ Add risk</button><button class="btn" id="rk-csv">Export CSV</button></div>
+ <div class="card" style="overflow:auto"><table id="rk-table"><thead><tr>
+   <th>ID</th><th style="min-width:130px">Asset</th><th style="min-width:220px">Risk</th><th>L</th><th>I</th><th>Score</th><th>Priority</th><th style="min-width:160px">Treatment</th><th style="min-width:110px">Owner</th><th>Status</th><th></th>
+ </tr></thead><tbody id="rk-body"></tbody></table></div>
+</section>
+
+<!-- IMPLEMENTATION -->
+<section id="impl">
+ <h2 class="pt">Implementation Readiness</h2>
+ <div class="sub">Track build status of every clause and control. Annex A items can be Excluded (Statement of Applicability).</div>
+ <div class="card dash">
+   <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="#ECE7FA" stroke-width="16"></circle>
+     <circle id="i-ring" cx="75" cy="75" r="62" fill="none" stroke="#1E6B3A" stroke-width="16" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+     <text id="i-pct" x="75" y="80" text-anchor="middle" transform="rotate(90 75 75)" font-size="32" font-family="Cambria,serif" font-weight="bold" fill="#4C1D95">0%</text></svg>
+     <div class="ringlbl">Readiness</div></div>
+   <div><div class="kpis">
+     <div class="kpi"><b id="i-tot">0</b><span>Applicable</span></div><div class="kpi g"><b id="i-imp">0</b><span>Implemented</span></div>
+     <div class="kpi a"><b id="i-prog">0</b><span>In progress</span></div><div class="kpi r"><b id="i-not">0</b><span>Not started</span></div>
+     <div class="kpi x"><b id="i-exc">0</b><span>Excluded</span></div>
+   </div><div class="groupbars" id="i-bars"></div></div>
+ </div>
+ <div class="toolbar"><input type="search" id="i-q" placeholder="Search...">
+   <div class="seg" id="i-filter"><button data-f="all" class="on">All</button><button data-f="clause">Clauses</button><button data-f="annex">Annex A</button><button data-f="gap">Gaps only</button></div>
+   <button class="btn" id="i-todo">Show actions</button><button class="btn" id="i-csv">Export CSV</button></div>
+ <div id="i-list"></div>
+</section>
+
+<div class="foot">Veloraa ISO/IEC 42001 Implementer Console &middot; all data stays in your browser (nothing is uploaded) &middot; <button class="btn" id="exportAll" style="padding:3px 9px">Backup all (JSON)</button> <button class="btn" id="importAll" style="padding:3px 9px">Restore</button> <input type="file" id="importFile" accept="application/json" class="hide"></div>
+</div>
+
+<script>
+const ITEMS=[{"ref": "4.1", "name": "Organization & context", "asks": "Has the organization determined internal/external issues relevant to the AIMS and its purpose, including its role (developer, provider, user)?", "group": "Clause 4 - Context", "annex": false, "todo": "Run a context workshop; document internal and external issues and the organization's AI role(s) — AI developer, provider, and/or user. Keep the record current and feed it into risk planning."}, {"ref": "4.2", "name": "Interested parties", "asks": "Are the needs and expectations of interested parties relevant to the AIMS determined?", "group": "Clause 4 - Context", "annex": false, "todo": "Build and maintain a stakeholder register capturing each party's relevant requirements and how the AIMS addresses them."}, {"ref": "4.3", "name": "AIMS scope", "asks": "Is the scope of the AI management system determined and documented?", "group": "Clause 4 - Context", "annex": false, "todo": "Draft the AIMS scope statement (boundaries, systems, sites, roles); obtain top-management sign-off; justify any exclusions."}, {"ref": "4.4", "name": "AIMS", "asks": "Is the AI management system established, implemented, maintained, and continually improved?", "group": "Clause 4 - Context", "annex": false, "todo": "Establish the AIMS: map the core processes (risk assessment, treatment, SoA, operation, monitoring, review) and their interactions; assign process owners."}, {"ref": "5.1", "name": "Leadership & commitment", "asks": "Does top management demonstrate leadership and commitment to the AIMS?", "group": "Clause 5 - Leadership", "annex": false, "todo": "Coach top management on their obligations; assemble evidence of commitment (approvals, resourcing, review attendance)."}, {"ref": "5.2", "name": "AI policy", "asks": "Is an AI policy established appropriate to the organization?", "group": "Clause 5 - Leadership", "annex": false, "todo": "Draft the AI policy aligned to the organization's purpose; route for review and approval; publish and make it available."}, {"ref": "5.3", "name": "Roles & authorities", "asks": "Are roles, responsibilities, and authorities assigned and communicated?", "group": "Clause 5 - Leadership", "annex": false, "todo": "Define and communicate AIMS roles and authorities; produce a RACI."}, {"ref": "6.1.1", "name": "Risks & opportunities", "asks": "Are actions to address risks and opportunities planned for the AIMS?", "group": "Clause 6 - Planning", "annex": false, "todo": "Define how AIMS-level risks and opportunities are identified, integrated into processes, and evaluated."}, {"ref": "6.1.2", "name": "AI risk assessment", "asks": "Is there a defined and applied AI risk assessment process?", "group": "Clause 6 - Planning", "annex": false, "todo": "Build and document the AI risk assessment methodology and criteria; run assessments for each in-scope AI system."}, {"ref": "6.1.3", "name": "AI risk treatment", "asks": "Is there an AI risk treatment process with a Statement of Applicability?", "group": "Clause 6 - Planning", "annex": false, "todo": "Select controls to treat risks; produce the risk treatment plan AND the Statement of Applicability (SoA) listing every Annex A control as included or excluded with justification."}, {"ref": "6.1.4", "name": "AI system impact assessment", "asks": "Is an AI system impact assessment process defined and applied?", "group": "Clause 6 - Planning", "annex": false, "todo": "Define the process for assessing impacts of AI systems on individuals, groups, and society, and when it is triggered."}, {"ref": "6.2", "name": "AI objectives", "asks": "Are measurable AI objectives established and planned?", "group": "Clause 6 - Planning", "annex": false, "todo": "Set measurable AI objectives with owners, resources, timelines, and evaluation method; track them."}, {"ref": "6.3", "name": "Planning of changes", "asks": "Are changes to the AIMS planned in a controlled manner?", "group": "Clause 6 - Planning", "annex": false, "todo": "Define how changes to the AIMS are planned and controlled (purpose, consequences, resources, responsibilities)."}, {"ref": "7.1", "name": "Resources", "asks": "Are resources for the AIMS determined and provided?", "group": "Clause 7 - Support", "annex": false, "todo": "Determine and secure the resources the AIMS needs (people, tooling, data, compute, budget)."}, {"ref": "7.2", "name": "Competence", "asks": "Is the competence of persons affecting AIMS performance ensured?", "group": "Clause 7 - Support", "annex": false, "todo": "Define competence requirements for AIMS-affecting roles; verify and close gaps."}, {"ref": "7.3", "name": "Awareness", "asks": "Are persons aware of the AI policy, their contribution, and implications of nonconformity?", "group": "Clause 7 - Support", "annex": false, "todo": "Run an awareness program so staff understand the AI policy, their role, and the consequences of nonconformity."}, {"ref": "7.4", "name": "Communication", "asks": "Are internal and external AIMS communications determined?", "group": "Clause 7 - Support", "annex": false, "todo": "Define internal and external AIMS communications (what, when, with whom, how)."}, {"ref": "7.5.1", "name": "Documented information (general)", "asks": "Is required documented information maintained for the AIMS?", "group": "Clause 7 - Support", "annex": false, "todo": "Establish the set of documented information the AIMS requires."}, {"ref": "7.5.2", "name": "Creating & updating", "asks": "Is documented information appropriately identified, formatted, reviewed, and approved?", "group": "Clause 7 - Support", "annex": false, "todo": "Set standards for identifying, formatting, reviewing, and approving documents."}, {"ref": "7.5.3", "name": "Control of documents", "asks": "Is documented information controlled for availability and protection?", "group": "Clause 7 - Support", "annex": false, "todo": "Control documents for availability, access, version, and retention."}, {"ref": "8.1", "name": "Operational planning & control", "asks": "Are AIMS processes planned, implemented, and controlled to meet requirements?", "group": "Clause 8 - Operation", "annex": false, "todo": "Ensure AIMS processes are planned, implemented, and controlled, including control of outsourced processes."}, {"ref": "8.2", "name": "AI risk assessment (operational)", "asks": "Are AI risk assessments performed at planned intervals and on change?", "group": "Clause 8 - Operation", "annex": false, "todo": "Perform AI risk assessments at planned intervals and whenever significant change occurs; retain results."}, {"ref": "8.3", "name": "AI risk treatment (operational)", "asks": "Is the AI risk treatment plan implemented?", "group": "Clause 8 - Operation", "annex": false, "todo": "Implement the risk treatment plan and track actions to closure."}, {"ref": "8.4", "name": "AI system impact assessment (operational)", "asks": "Are AI system impact assessments performed and results retained?", "group": "Clause 8 - Operation", "annex": false, "todo": "Ensure impact assessments are actually performed for in-scope systems and retained."}, {"ref": "9.1", "name": "Monitoring & measurement", "asks": "Are AIMS performance and effectiveness monitored, measured, analyzed, and evaluated?", "group": "Clause 9 - Performance", "annex": false, "todo": "Define what to measure, methods, and when; analyze and report AIMS performance."}, {"ref": "9.2", "name": "Internal audit", "asks": "Are internal audits of the AIMS conducted at planned intervals?", "group": "Clause 9 - Performance", "annex": false, "todo": "Run an internal audit program at planned intervals using competent, impartial auditors; report findings."}, {"ref": "9.3", "name": "Management review", "asks": "Does top management review the AIMS at planned intervals?", "group": "Clause 9 - Performance", "annex": false, "todo": "Prepare review inputs, schedule the review, and minute decisions and actions."}, {"ref": "10.1", "name": "Continual improvement", "asks": "Is the AIMS continually improved for suitability and effectiveness?", "group": "Clause 10 - Improvement", "annex": false, "todo": "Drive ongoing improvement of the AIMS's suitability, adequacy, and effectiveness."}, {"ref": "10.2", "name": "Nonconformity & corrective action", "asks": "Are nonconformities addressed and corrective actions taken?", "group": "Clause 10 - Improvement", "annex": false, "todo": "Maintain a nonconformity log; perform root-cause analysis; take and verify corrective action."}, {"ref": "A.2.2", "name": "AI policy", "asks": "Is an AI policy documented and approved?", "group": "A.2 Policies", "annex": true, "todo": "Author and maintain the AI policy (this is the documented control behind Clause 5.2)."}, {"ref": "A.2.3", "name": "Alignment with other policies", "asks": "Is the AI policy aligned with other organizational policies?", "group": "A.2 Policies", "annex": true, "todo": "Cross-map the AI policy against existing policies (security, privacy, quality) and resolve conflicts."}, {"ref": "A.2.4", "name": "Review of the AI policy", "asks": "Is the AI policy reviewed at planned intervals?", "group": "A.2 Policies", "annex": true, "todo": "Schedule and record periodic AI policy reviews."}, {"ref": "A.3.2", "name": "AI roles & responsibilities", "asks": "Are AI roles and responsibilities defined and allocated?", "group": "A.3 Internal organization", "annex": true, "todo": "Define and allocate AI responsibilities across the full lifecycle."}, {"ref": "A.3.3", "name": "Reporting of concerns", "asks": "Is there a process to report concerns about AI systems?", "group": "A.3 Internal organization", "annex": true, "todo": "Establish a channel and process to raise concerns about AI systems, with protection for reporters."}, {"ref": "A.4.2", "name": "Resource documentation", "asks": "Are resources needed for AI systems identified and documented?", "group": "A.4 Resources", "annex": true, "todo": "Maintain an inventory of resources needed per AI system."}, {"ref": "A.4.3", "name": "Data resources", "asks": "Are data resources for AI systems documented?", "group": "A.4 Resources", "annex": true, "todo": "Ensure data resources are documented (sources, intended use, constraints)."}, {"ref": "A.4.4", "name": "Tooling resources", "asks": "Are tooling resources documented?", "group": "A.4 Resources", "annex": true, "todo": "Ensure AI tooling is documented (frameworks, libraries, versions, licences)."}, {"ref": "A.4.5", "name": "System & computing resources", "asks": "Are system and computing resources documented?", "group": "A.4 Resources", "annex": true, "todo": "Ensure infrastructure and compute environments are documented."}, {"ref": "A.4.6", "name": "Human resources", "asks": "Are human resources and competencies for AI documented?", "group": "A.4 Resources", "annex": true, "todo": "Ensure roles and required competencies for AI work are documented."}, {"ref": "A.5.2", "name": "Impact assessment process", "asks": "Is a process for AI system impact assessment established?", "group": "A.5 Impact assessment", "annex": true, "todo": "Define the documented process for AI system impact assessment."}, {"ref": "A.5.3", "name": "Impact assessment documentation", "asks": "Are AI system impact assessments documented?", "group": "A.5 Impact assessment", "annex": true, "todo": "Ensure each impact assessment is documented and retained."}, {"ref": "A.5.4", "name": "Impact on individuals/groups", "asks": "Are impacts on individuals or groups assessed?", "group": "A.5 Impact assessment", "annex": true, "todo": "Ensure assessment of potential harms/benefits to individuals and groups, including vulnerable populations."}, {"ref": "A.5.5", "name": "Societal impacts", "asks": "Are societal impacts of AI systems assessed?", "group": "A.5 Impact assessment", "annex": true, "todo": "Ensure broader societal impacts are assessed (fairness, environment, public trust)."}, {"ref": "A.6.1.2", "name": "Responsible development objectives", "asks": "Are objectives for responsible AI development defined?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure responsible-development objectives are defined for AI projects."}, {"ref": "A.6.1.3", "name": "Responsible design/development processes", "asks": "Are processes for responsible design and development defined?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure the SDLC embeds responsible-AI checkpoints, reviews, and approvals."}, {"ref": "A.6.2.2", "name": "Requirements & specification", "asks": "Are AI system requirements and specifications documented?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure functional AND trustworthiness requirements are captured and approved before build."}, {"ref": "A.6.2.3", "name": "Design & development documentation", "asks": "Is AI system design and development documented?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure design and development decisions are documented for traceability."}, {"ref": "A.6.2.4", "name": "Verification & validation", "asks": "Are AI systems verified and validated?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure V&V is planned and evidenced against requirements before deployment."}, {"ref": "A.6.2.5", "name": "Deployment", "asks": "Is AI system deployment controlled?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure deployment is controlled with criteria, approvals, and rollback."}, {"ref": "A.6.2.6", "name": "Operation & monitoring", "asks": "Are AI systems operated and monitored?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure systems are monitored in operation for performance, drift, and incidents."}, {"ref": "A.6.2.7", "name": "Technical documentation", "asks": "Is technical documentation for AI systems maintained?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure technical documentation is maintained and accessible to relevant parties."}, {"ref": "A.6.2.8", "name": "Event logging", "asks": "Are event logs recorded for AI systems?", "group": "A.6 Life cycle", "annex": true, "todo": "Ensure relevant events are logged and retained for accountability."}, {"ref": "A.7.2", "name": "Data for development", "asks": "Is data for development and enhancement managed?", "group": "A.7 Data", "annex": true, "todo": "Ensure controls govern selection and management of training/enhancement data."}, {"ref": "A.7.3", "name": "Acquisition of data", "asks": "Is data acquisition governed?", "group": "A.7 Data", "annex": true, "todo": "Ensure data acquisition is governed (rights, consent, lawful basis)."}, {"ref": "A.7.4", "name": "Quality of data", "asks": "Is data quality for AI systems ensured?", "group": "A.7 Data", "annex": true, "todo": "Ensure data quality criteria and checks exist (accuracy, completeness, representativeness)."}, {"ref": "A.7.5", "name": "Data provenance", "asks": "Is data provenance recorded?", "group": "A.7 Data", "annex": true, "todo": "Ensure provenance/lineage is recorded for datasets."}, {"ref": "A.7.6", "name": "Data preparation", "asks": "Is data preparation documented?", "group": "A.7 Data", "annex": true, "todo": "Ensure preparation steps are documented, including bias and missing-data handling."}, {"ref": "A.8.2", "name": "System documentation for users", "asks": "Is documentation/information provided to users of AI systems?", "group": "A.8 Information", "annex": true, "todo": "Ensure users receive documentation on capabilities, limitations, and appropriate use."}, {"ref": "A.8.3", "name": "External reporting", "asks": "Is external reporting provided where required?", "group": "A.8 Information", "annex": true, "todo": "Determine and meet any external reporting obligations."}, {"ref": "A.8.4", "name": "Communication of incidents", "asks": "Are AI incidents communicated to relevant parties?", "group": "A.8 Information", "annex": true, "todo": "Define how AI incidents are communicated to affected/relevant parties."}, {"ref": "A.8.5", "name": "Information for interested parties", "asks": "Is information provided to interested parties?", "group": "A.8 Information", "annex": true, "todo": "Define how relevant AI information is provided to interested parties."}, {"ref": "A.9.2", "name": "Responsible use processes", "asks": "Are processes for responsible use of AI systems defined?", "group": "A.9 Use of AI", "annex": true, "todo": "Define acceptable-use processes and guardrails for operating AI systems."}, {"ref": "A.9.3", "name": "Responsible use objectives", "asks": "Are objectives for responsible use defined?", "group": "A.9 Use of AI", "annex": true, "todo": "Ensure responsible-use objectives are defined."}, {"ref": "A.9.4", "name": "Intended use", "asks": "Is the intended use of the AI system defined and respected?", "group": "A.9 Use of AI", "annex": true, "todo": "Ensure the intended-use statement exists and misuse is prevented/detected."}, {"ref": "A.10.2", "name": "Allocating responsibilities", "asks": "Are responsibilities allocated across the value chain?", "group": "A.10 Third parties", "annex": true, "todo": "Define how AI responsibilities are split across the value chain."}, {"ref": "A.10.3", "name": "Suppliers", "asks": "Are AI-related requirements addressed with suppliers?", "group": "A.10 Third parties", "annex": true, "todo": "Ensure AI-related requirements are addressed with suppliers (due diligence, contracts, monitoring)."}, {"ref": "A.10.4", "name": "Customers", "asks": "Are responsibilities and information provided to customers?", "group": "A.10 Third parties", "annex": true, "todo": "Ensure responsibilities and information are provided to customers."}];
+const ORDER=["Clause 4 - Context","Clause 5 - Leadership","Clause 6 - Planning","Clause 7 - Support","Clause 8 - Operation","Clause 9 - Performance","Clause 10 - Improvement","A.2 Policies","A.3 Internal organization","A.4 Resources","A.5 Impact assessment","A.6 Life cycle","A.7 Data","A.8 Information","A.9 Use of AI","A.10 Third parties"];
+const KEY="veloraa_42001_console_v1";
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{companies:{},current:null};}catch(e){return{companies:{},current:null};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function cur(){return S.companies[S.current];}
+function touch(){if(cur())cur().updated=Date.now();save();}
+function cls(s){return s.replace(/[^A-Za-z]/g,"");}
+function ring(el,txtEl,pct,inv){const c=389.6;el.setAttribute("stroke-dashoffset",c-(c*pct/100));el.setAttribute("stroke",pct>=80?"#1E6B3A":pct>=50?"#C8791C":"#C0392B");if(!inv&&txtEl)txtEl.textContent=pct+"%";}
+function seedRisks(){return [
+ {id:"R-01",asset:"Customer-facing LLM",risk:"Hallucination - wrong answer acted on",l:4,i:4,treat:"Grounding + human review (A.6.2.4)",owner:"ML Lead",status:"Open"},
+ {id:"R-02",asset:"Recommendation model",risk:"Harmful bias / unfair outcomes",l:3,i:5,treat:"Bias testing + fairness thresholds (A.5.4)",owner:"Data Science",status:"Open"},
+ {id:"R-03",asset:"LLM prompts",risk:"PII leakage in prompts/outputs",l:3,i:5,treat:"PII redaction + DLP + logging (A.7)",owner:"Security",status:"Open"},
+ {id:"R-04",asset:"Foundation model API",risk:"Prompt injection / model abuse",l:4,i:4,treat:"Input guardrails + monitoring (A.9.4)",owner:"Engineering",status:"Open"}
+];}
+function newCompany(name,sec){const id="c"+Date.now()+Math.floor(Math.random()*1000);
+ S.companies[id]={name:name,sector:sec||"",created:Date.now(),updated:Date.now(),disc:{},gap:{},impl:{},risks:seedRisks()};return id;}
+
+/* ---- metrics ---- */
+function readiness(c){let t=0,i=0;ITEMS.forEach(it=>{const s=(c.impl||{})[it.ref]||"Not started";if(it.annex&&s==="Excluded")return;t++;if(s==="Implemented")i++;});return t?Math.round(i/t*100):0;}
+function maturity(c){let sum=0,n=0;ITEMS.forEach(it=>{const m=(c.gap||{})[it.ref];if(m!==undefined&&m!==""){sum+=+m;n++;}});return n?Math.round(sum/(n*3)*100):0;}
+function critCount(c){return (c.risks||[]).filter(r=>{const sc=(+r.l||0)*(+r.i||0);return sc>=16&&r.status!=="Verified"&&r.status!=="Accepted";}).length;}
+
+/* ---- ROUTER ---- */
+function route(){
+ const inCo=!!S.current && S.companies[S.current];
+ document.getElementById("portfolio").classList.toggle("on",!inCo);
+ document.getElementById("tabs").classList.toggle("hide",!inCo);
+ document.getElementById("hback").classList.toggle("hide",!inCo);
+ document.getElementById("hco").textContent=inCo?cur().name:"";
+ if(!inCo){["disc","gap","risk","impl"].forEach(t=>document.getElementById(t).classList.remove("on"));renderPortfolio();}
+ else{showTab("disc");renderDisc();renderGap();renderRisk();renderImpl();}
+}
+function showTab(t){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+ document.querySelectorAll(".wrap > section").forEach(s=>{if(s.id!=="portfolio")s.classList.toggle("on",s.id===t);});}
+document.getElementById("tabs").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")showTab(e.target.dataset.t);});
+document.getElementById("hback").addEventListener("click",()=>{S.current=null;save();route();});
+
+/* ---- PORTFOLIO ---- */
+function renderPortfolio(){
+ const ids=Object.keys(S.companies);
+ document.getElementById("p-cos").textContent=ids.length;
+ let rs=0,ms=0,cr=0;ids.forEach(id=>{const c=S.companies[id];rs+=readiness(c);ms+=maturity(c);cr+=critCount(c);});
+ document.getElementById("p-ready").textContent=ids.length?Math.round(rs/ids.length)+"%":"0%";
+ document.getElementById("p-mat").textContent=ids.length?Math.round(ms/ids.length)+"%":"0%";
+ document.getElementById("p-crit").textContent=cr;
+ const g=document.getElementById("pgrid");g.innerHTML="";
+ document.getElementById("pempty").style.display=ids.length?"none":"block";
+ ids.sort((a,b)=>S.companies[b].updated-S.companies[a].updated).forEach(id=>{
+   const c=S.companies[id];const rd=readiness(c),mt=maturity(c),cc=critCount(c);
+   const upd=new Date(c.updated).toLocaleDateString();
+   const el=document.createElement("div");el.className="ccard";
+   el.innerHTML=`<h4>${esc(c.name)}</h4><div class="sec">${esc(c.sector||"&nbsp;")}</div>
+     <div class="crow"><span>Implementation readiness</span><b>${rd}%</b></div><div class="cbar"><i style="width:${rd}%"></i></div>
+     <div class="crow"><span>Gap maturity</span><b>${mt}%</b></div><div class="cbar"><i style="width:${mt}%"></i></div>
+     <div class="crow"><span>Open critical risks</span><b style="color:${cc?'#C0392B':'#1E6B3A'}">${cc}</b></div>
+     <div class="crow" style="color:#8a86a0;font-size:11px"><span>Updated ${upd}</span></div>
+     <div class="cact"><button class="btn primary" data-open="${id}">Open</button><button class="btn" data-del="${id}">Delete</button></div>`;
+   g.appendChild(el);
+ });
+ g.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();S.current=e.target.dataset.open;save();route();}));
+ g.querySelectorAll(".ccard").forEach(card=>card.addEventListener("click",e=>{const o=card.querySelector("[data-open]");if(o){S.current=o.dataset.open;save();route();}}));
+ g.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const id=e.target.dataset.del;
+   if(confirm("Delete "+S.companies[id].name+" and all its data?")){delete S.companies[id];save();renderPortfolio();}}));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+document.getElementById("addco").addEventListener("click",()=>{const n=document.getElementById("newco").value.trim();if(!n){alert("Enter a client name");return;}
+ const id=newCompany(n,document.getElementById("newsec").value.trim());document.getElementById("newco").value="";document.getElementById("newsec").value="";S.current=id;save();route();});
+document.getElementById("newco").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("addco").click();});
+
+/* ---- DISCOVERY ---- */
+const DQ=[{k:"client",l:"Client / organization",t:"text"},{k:"staff",l:"Number of employees",t:"number"},
+ {k:"systems",l:"AI systems in scope",t:"number"},{k:"build",l:"Build, buy, or both?",t:"select",o:["Build in-house","Buy / vendor","Both","Use GPAI / foundation models"]},
+ {k:"pii",l:"Processes personal data?",t:"select",o:["No","Yes"]},{k:"highrisk",l:"Any high-risk / regulated use?",t:"select",o:["No","Yes","Not sure"]},
+ {k:"iso27001",l:"Existing ISO 27001 / SOC 2?",t:"select",o:["No","Yes"]},{k:"goal",l:"Goal",t:"select",o:["Certification","Customer assurance","Both"]},
+ {k:"target",l:"Target date",t:"text"},{k:"sites",l:"Sites / regions in scope",t:"text"}];
+function renderDisc(){const c=cur();if(!c)return;const f=document.getElementById("discFrm");f.innerHTML="";
+ DQ.forEach(q=>{const v=c.disc[q.k]||"";let ctrl;
+  if(q.t==="select"){ctrl=`<select data-k="${q.k}">${["<option value=''>- select -</option>"].concat(q.o.map(o=>`<option ${o===v?"selected":""}>${o}</option>`)).join("")}</select>`;}
+  else ctrl=`<input data-k="${q.k}" type="${q.t}" value="${esc(v)}">`;
+  f.insertAdjacentHTML("beforeend",`<div class="fld"><label>${q.l}</label>${ctrl}</div>`);});
+ f.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",e=>{c.disc[e.target.dataset.k]=e.target.value;touch();reco();}));
+ reco();}
+function reco(){const c=cur();if(!c)return;const staff=+c.disc.staff||0,sys=+c.disc.systems||0;
+ let tier="Starter",cons="1",dur="8-12 wks",eff="15-25";
+ if(staff>=500||sys>=8){tier="Enterprise";cons="4-6";dur="24-40 wks";eff="80-150";}
+ else if(staff>=50||sys>=3){tier="Growth";cons="2-3";dur="16-24 wks";eff="35-60";}
+ if(!staff&&!sys){tier="-";cons="-";dur="-";eff="-";}
+ document.getElementById("r-tier").textContent=tier;document.getElementById("r-cons").textContent=cons;
+ document.getElementById("r-dur").textContent=dur;document.getElementById("r-eff").textContent=eff;
+ let n=[];if(c.disc.iso27001==="Yes")n.push("Existing ISO 27001 / SOC 2 - reuse access, change, incident and supplier controls.");
+ if(c.disc.highrisk==="Yes")n.push("High-risk use - plan deeper impact assessments and EU AI Act mapping.");
+ if(c.disc.pii==="Yes")n.push("Personal data - align with privacy / DPIA and Annex A.7 data controls.");
+ document.getElementById("r-note").innerHTML=n.length?("&bull; "+n.join("<br>&bull; ")):"Enter staff count and AI systems to size the engagement.";}
+
+/* ---- GAP ---- */
+let gF="all",gQ="";
+function conf(m){return m>=3?"Conformant":m>=2?"Partial":"Gap";}
+function renderGap(){const c=cur();if(!c)return;let sum=0,c3=0,part=0,gp=0,na=0;const groups={};
+ ITEMS.forEach(it=>{const m=c.gap[it.ref];const g=it.group;groups[g]=groups[g]||{s:0,n:0};
+  if(m===undefined||m===""){na++;}else{const mm=+m;sum+=mm;groups[g].s+=mm;groups[g].n++;const cc=conf(mm);if(cc==="Conformant")c3++;else if(cc==="Partial")part++;else gp++;}});
+ const rated=ITEMS.length-na;const pct=rated?Math.round(sum/(rated*3)*100):0;
+ ring(document.getElementById("g-ring"),document.getElementById("g-pct"),pct);
+ document.getElementById("g-conf").textContent=c3;document.getElementById("g-part").textContent=part;document.getElementById("g-gap").textContent=gp;document.getElementById("g-na").textContent=na;
+ const gb=document.getElementById("g-bars");gb.innerHTML="";
+ ORDER.filter(g=>groups[g]&&groups[g].n).forEach(g=>{const o=groups[g];const p=Math.round(o.s/(o.n*3)*100);
+  gb.insertAdjacentHTML("beforeend",`<div class="gbar"><div class="gn">${g}</div><div class="track"><div class="fill" style="width:${p}%"></div></div><div class="gp">${p}%</div></div>`);});
+ gapList();}
+function gapList(){const c=cur();if(!c)return;const L=document.getElementById("g-list");L.innerHTML="";const q=gQ.toLowerCase();let curg=null,w=null;
+ ITEMS.forEach(it=>{if(gF==="clause"&&it.annex)return;if(gF==="annex"&&!it.annex)return;
+  const m=c.gap[it.ref];if(gF==="gaponly"&&!(m!==undefined&&m!==""&&+m<3))return;
+  if(q&&!(it.ref.toLowerCase().includes(q)||it.name.toLowerCase().includes(q)))return;
+  if(it.group!==curg){curg=it.group;w=document.createElement("div");w.className="grp";w.innerHTML=`<h3>${it.group}</h3>`;L.appendChild(w);}
+  const has=(m!==undefined&&m!=="");const cf=has?conf(+m):"";
+  const opts=[["","- rate -"],["0","0 None"],["1","1 Initial"],["2","2 Partial"],["3","3 Implemented"]].map(o=>`<option value="${o[0]}" ${String(m)===o[0]?"selected":""}>${o[1]}</option>`).join("");
+  const el=document.createElement("div");el.className="item"+(has&&+m<3?" show-todo":"");
+  el.innerHTML=`<div><div class="ref">${it.ref}</div><div class="tag ${it.annex?"an":"cl"}">${it.annex?"Annex A":"Clause"}</div></div>
+   <div><div class="name">${it.name}</div><div class="asks">${it.asks}</div>${it.todo?`<div class="todo"><b>To do:</b> ${it.todo}</div>`:""}</div>
+   <div class="ctrls"><select class="mat ${has?"cf-"+cf:""}" data-ref="${it.ref}">${opts}</select>${has?`<div class="cft cf-${cf}">${cf}</div>`:""}</div>`;
+  w.appendChild(el);});
+ L.querySelectorAll("select.mat").forEach(s=>s.addEventListener("change",e=>{const v=e.target.value;if(v==="")delete c.gap[e.target.dataset.ref];else c.gap[e.target.dataset.ref]=+v;touch();renderGap();}));}
+
+/* ---- RISK ---- */
+const RSTAT=["Open","In progress","Implemented","Verified","Accepted"];
+function pri(sc){return sc>=16?"Critical":sc>=10?"High":sc>=5?"Medium":"Low";}
+function renderRisk(){const c=cur();if(!c)return;const b=document.getElementById("rk-body");b.innerHTML="";let crit=0,high=0,open=0,treat=0,max=0;
+ c.risks.forEach((r,idx)=>{const sc=(+r.l||0)*(+r.i||0);const p=sc?pri(sc):"-";if(p==="Critical")crit++;if(p==="High")high++;
+  if(r.status==="Open"||r.status==="In progress")open++;else treat++;if(sc>max)max=sc;
+  const lo=[1,2,3,4,5].map(n=>`<option ${+r.l===n?"selected":""}>${n}</option>`).join("");
+  const io=[1,2,3,4,5].map(n=>`<option ${+r.i===n?"selected":""}>${n}</option>`).join("");
+  const so=RSTAT.map(o=>`<option ${r.status===o?"selected":""}>${o}</option>`).join("");
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td><input data-f="id" value="${esc(r.id||"")}" style="min-width:48px"></td>
+   <td><input data-f="asset" value="${esc(r.asset||"")}"></td><td><input data-f="risk" value="${esc(r.risk||"")}"></td>
+   <td><select data-f="l">${lo}</select></td><td><select data-f="i">${io}</select></td>
+   <td style="text-align:center;font-weight:bold">${sc||""}</td><td><span class="pri pri-${p}">${p}</span></td>
+   <td><input data-f="treat" value="${esc(r.treat||"")}"></td><td><input data-f="owner" value="${esc(r.owner||"")}"></td>
+   <td><select data-f="status">${so}</select></td><td><button class="delx">&times;</button></td>`;
+  tr.querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",e=>{c.risks[idx][e.target.dataset.f]=e.target.value;touch();renderRisk();}));
+  tr.querySelector(".delx").addEventListener("click",()=>{c.risks.splice(idx,1);touch();renderRisk();});
+  b.appendChild(tr);});
+ document.getElementById("rk-tot").textContent=c.risks.length;document.getElementById("rk-crit").textContent=crit;
+ document.getElementById("rk-high").textContent=high;document.getElementById("rk-open").textContent=open;document.getElementById("rk-treat").textContent=treat;
+ document.getElementById("rk-max").textContent=max;ring(document.getElementById("rk-ring"),null,Math.round(max/25*100),true);}
+document.getElementById("rk-add").addEventListener("click",()=>{const c=cur();if(!c)return;c.risks.push({id:"R-"+String(c.risks.length+1).padStart(2,"0"),asset:"",risk:"",l:3,i:3,treat:"",owner:"",status:"Open"});touch();renderRisk();});
+
+/* ---- IMPLEMENTATION ---- */
+let iF="all",iQ="",iTodo=false;
+const ST=["Not started","In progress","Implemented"],AST=["Not started","In progress","Implemented","Excluded"];
+function iApplic(c,it){return !(it.annex&&c.impl[it.ref]==="Excluded");}
+function iGap(c,it){return iApplic(c,it)&&(c.impl[it.ref]||"Not started")!=="Implemented";}
+function renderImpl(){const c=cur();if(!c)return;let tot=0,imp=0,prog=0,not=0,exc=0;const groups={};
+ ITEMS.forEach(it=>{const s=c.impl[it.ref]||"Not started";if(it.annex&&s==="Excluded"){exc++;return;}tot++;const g=it.group;groups[g]=groups[g]||{i:0,t:0};groups[g].t++;
+  if(s==="Implemented"){imp++;groups[g].i++;}else if(s==="In progress")prog++;else not++;});
+ const pct=tot?Math.round(imp/tot*100):0;ring(document.getElementById("i-ring"),document.getElementById("i-pct"),pct);
+ document.getElementById("i-tot").textContent=tot;document.getElementById("i-imp").textContent=imp;document.getElementById("i-prog").textContent=prog;document.getElementById("i-not").textContent=not;document.getElementById("i-exc").textContent=exc;
+ const gb=document.getElementById("i-bars");gb.innerHTML="";
+ ORDER.filter(g=>groups[g]).forEach(g=>{const o=groups[g];const p=o.t?Math.round(o.i/o.t*100):0;
+  gb.insertAdjacentHTML("beforeend",`<div class="gbar"><div class="gn">${g}</div><div class="track"><div class="fill" style="width:${p}%"></div></div><div class="gp">${p}%</div></div>`);});
+ implList();}
+function implList(){const c=cur();if(!c)return;const L=document.getElementById("i-list");L.innerHTML="";const q=iQ.toLowerCase();let curg=null,w=null;
+ ITEMS.forEach(it=>{if(iF==="clause"&&it.annex)return;if(iF==="annex"&&!it.annex)return;if(iF==="gap"&&!iGap(c,it))return;
+  if(q&&!(it.ref.toLowerCase().includes(q)||it.name.toLowerCase().includes(q)))return;
+  if(it.group!==curg){curg=it.group;w=document.createElement("div");w.className="grp";w.innerHTML=`<h3>${it.group}</h3>`;L.appendChild(w);}
+  const s=c.impl[it.ref]||"Not started";const opts=(it.annex?AST:ST).map(o=>`<option ${o===s?"selected":""}>${o}</option>`).join("");
+  const el=document.createElement("div");el.className="item"+(iTodo&&iGap(c,it)?" show-todo":"");
+  el.innerHTML=`<div><div class="ref">${it.ref}</div><div class="tag ${it.annex?"an":"cl"}">${it.annex?"Annex A":"Clause"}</div></div>
+   <div><div class="name">${it.name}</div><div class="asks">${it.asks}</div>${it.todo?`<div class="todo"><b>To do:</b> ${it.todo}</div>`:""}</div>
+   <div class="ctrls"><select class="ist st-${cls(s)}" data-ref="${it.ref}">${opts}</select></div>`;
+  w.appendChild(el);});
+ L.querySelectorAll("select.ist").forEach(sel=>sel.addEventListener("change",e=>{c.impl[e.target.dataset.ref]=e.target.value;touch();renderImpl();}));}
+
+/* ---- CSV ---- */
+function dl(name,rows){const csv=rows.map(r=>r.map(x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;a.click();}
+function coName(){return cur()?cur().name.replace(/[^A-Za-z0-9]/g,"_"):"client";}
+document.getElementById("g-csv").addEventListener("click",()=>{const c=cur();let r=[["Ref","Type","Group","Requirement","Maturity","Conformity","To do"]];
+ ITEMS.forEach(it=>{const m=c.gap[it.ref];r.push([it.ref,it.annex?"Annex A":"Clause",it.group,it.name,(m===undefined?"":m),(m===undefined||m===""?"":conf(+m)),(m!==undefined&&m!==""&&+m<3?it.todo:"")]);});dl(coName()+"_Gap.csv",r);});
+document.getElementById("i-csv").addEventListener("click",()=>{const c=cur();let r=[["Ref","Type","Group","Requirement","Status","Applicable"]];
+ ITEMS.forEach(it=>{const s=c.impl[it.ref]||"Not started";r.push([it.ref,it.annex?"Annex A":"Clause",it.group,it.name,s,iApplic(c,it)?"Yes":"No"]);});dl(coName()+"_Implementation.csv",r);});
+document.getElementById("rk-csv").addEventListener("click",()=>{const c=cur();let r=[["ID","Asset","Risk","L","I","Score","Priority","Treatment","Owner","Status"]];
+ c.risks.forEach(x=>{const sc=(+x.l||0)*(+x.i||0);r.push([x.id,x.asset,x.risk,x.l,x.i,sc,sc?pri(sc):"",x.treat,x.owner,x.status]);});dl(coName()+"_Risks.csv",r);});
+
+/* ---- filters/search/print ---- */
+document.getElementById("g-filter").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")return;[...e.currentTarget.children].forEach(b=>b.classList.remove("on"));e.target.classList.add("on");gF=e.target.dataset.f;gapList();});
+document.getElementById("i-filter").addEventListener("click",e=>{if(e.target.tagName!=="BUTTON")return;[...e.currentTarget.children].forEach(b=>b.classList.remove("on"));e.target.classList.add("on");iF=e.target.dataset.f;implList();});
+document.getElementById("g-q").addEventListener("input",e=>{gQ=e.target.value;gapList();});
+document.getElementById("i-q").addEventListener("input",e=>{iQ=e.target.value;implList();});
+document.getElementById("i-todo").addEventListener("click",e=>{iTodo=!iTodo;e.target.textContent=iTodo?"Hide actions":"Show actions";implList();});
+document.getElementById("print2").addEventListener("click",()=>window.print());
+
+/* ---- backup / restore ---- */
+document.getElementById("exportAll").addEventListener("click",()=>{const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="Veloraa_42001_backup.json";a.click();});
+document.getElementById("importAll").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d&&d.companies){S=d;S.current=null;save();route();alert("Restored "+Object.keys(d.companies).length+" client(s).");}else alert("Not a valid backup file.");}catch(err){alert("Could not read file.");}};rd.readAsText(f);});
+
+route();
+</script>
+</body></html>
